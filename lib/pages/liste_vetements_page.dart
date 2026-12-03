@@ -33,7 +33,7 @@ class ListeVetementsPage extends StatelessWidget {
                 leading: ImageVetement(image: vetement.image),
                 title: Text(vetement.titre),
                 subtitle: Text('Taille : ${vetement.taille}'),
-                trailing: Text('${vetement.prix} €'),
+                trailing: Text('${vetement.prix} DH'),
                 onTap: () {
                   Navigator.push(
                     context,
