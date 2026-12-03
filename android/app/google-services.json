@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "108287953389",
+    "project_id": "aymane-tp2-fe24b",
+    "storage_bucket": "aymane-tp2-fe24b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:108287953389:android:ee1ea11e1ab9bde5d6ffe4",
+        "android_client_info": {
+          "package_name": "com.example.aymane_tp2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9bs6M5ye9b58Ur7z8DaJVatu82imJ59Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
