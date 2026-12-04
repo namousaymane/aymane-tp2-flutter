@@ -27,7 +27,6 @@ class DetailVetementPage extends StatelessWidget {
     }
   }
 
-    // Une ligne "libellé gris / valeur en gras"
   Widget _ligne(String libelle, String valeur) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -44,7 +43,6 @@ class DetailVetementPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // La flèche de retour est ajoutée automatiquement
       appBar: AppBar(title: Text(vetement.titre)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -68,7 +66,6 @@ class DetailVetementPage extends StatelessWidget {
           ],
         ),
       ),
-      // Bouton fixé en bas de l'écran
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),

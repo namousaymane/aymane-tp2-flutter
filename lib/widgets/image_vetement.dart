@@ -16,7 +16,6 @@ class ImageVetement extends StatelessWidget {
     this.hauteur,
   });
 
-  // Fond gris avec icône cintre lorsqu'il n'y a pas d'image
   Widget _remplacement() {
     final double ref = largeur ?? taille;
     final double tailleIcone = ref.isFinite ? ref * 0.4 : 40;
@@ -33,7 +32,6 @@ class ImageVetement extends StatelessWidget {
       return _remplacement();
     }
 
-    // Image venant d'une URL
     if (image.startsWith('http')) {
       return Image.network(
         image,
@@ -45,7 +43,6 @@ class ImageVetement extends StatelessWidget {
       );
     }
 
-    // Image encodée en base64 (utilisée pour l'US#6)
     return Image.memory(
       base64Decode(image),
       width: double.infinity,

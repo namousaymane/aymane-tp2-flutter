@@ -10,7 +10,7 @@ class PanierPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final panierRef = FirebaseFirestore.instance
+    final referencee = FirebaseFirestore.instance
         .collection('users')
         .doc(userId)
         .collection('panier');
@@ -18,7 +18,7 @@ class PanierPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Panier'), centerTitle: true),
       body: StreamBuilder<QuerySnapshot>(
-        stream: panierRef.snapshots(),
+        stream: referencee.snapshots(),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
@@ -53,21 +53,44 @@ class PanierPage extends StatelessWidget {
                       child: ListTile(
                         contentPadding: const EdgeInsets.all(10),
                         leading: ImageVetement(image: v.image, taille: 70),
-                        title: Text(v.titre,
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: Text('Taille : ${v.taille}  •  ${v.prix} DH'),
-                        // La croix pour retirer le produit
-                        trailing: IconButton(
-                          icon: const Icon(Icons.close, color: Colors.red),
-                          onPressed: () => panierRef.doc(v.id).delete(),
+                        title: Text(
+                          v.titre,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
                         ),
+                        subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 2),
+                          Text(
+                            'Taille : ${v.taille}',
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            '${v.prix.toStringAsFixed(2)} DH',
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
                       ),
-                    );
+                      trailing: IconButton(
+                        icon: const Icon(Icons.close, color: Colors.black),
+                        onPressed: () => referencee.doc(v.id).delete(),
+                      ),
+                    ),
+                  );
                   },
                 ),
               ),
-              // Total général (aucun bouton d'action, comme demandé)
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
