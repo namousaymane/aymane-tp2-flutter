@@ -16,7 +16,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'AYMANE APP',
-      theme: ThemeData(primarySwatch: Colors.cyan),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.cyan),
+        // Barre du haut cyan avec texte blanc, comme sur les captures du TP
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.cyan,
+          foregroundColor: Colors.white,
+          centerTitle: true,
+        ),
+      ),
       home: const LoginPage(),
     );
   }
