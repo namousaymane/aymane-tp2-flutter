@@ -82,16 +82,15 @@ class _ProfilPageState extends State<ProfilPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mon profil'),
-        centerTitle: true,
         actions: [
           TextButton(
             onPressed: _valider,
-            child: const Text('Valider', style: TextStyle(color: Colors.white)),
+            child: const Text('Valider'),
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           children: [
             TextField(
@@ -99,31 +98,35 @@ class _ProfilPageState extends State<ProfilPage> {
               readOnly: true,
               decoration: const InputDecoration(labelText: 'Login'),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: _passwordController,
               obscureText: true,
               decoration: const InputDecoration(labelText: 'Password'),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: _birthdayController,
               decoration: const InputDecoration(labelText: 'Anniversaire'),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: _addressController,
               decoration: const InputDecoration(labelText: 'Adresse'),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: _postalCodeController,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: const InputDecoration(labelText: 'Code Postal'),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: _cityController,
               decoration: const InputDecoration(labelText: 'Ville'),
             ),
-            const SizedBox(height: 16),
-            // TODO add button to add clothes
+            const SizedBox(height: 28),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -136,11 +139,11 @@ class _ProfilPageState extends State<ProfilPage> {
               },
               child: const Text('Ajouter un vêtement'),
             ),
+            const SizedBox(height: 12),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: _seDeconnecter,
-              child: const Text('Se déconnecter',
-                  style: TextStyle(color: Colors.white)),
+              child: const Text('Se déconnecter'),
             ),
           ],
         ),
