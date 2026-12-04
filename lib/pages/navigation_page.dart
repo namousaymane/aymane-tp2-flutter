@@ -26,8 +26,6 @@ class _NavigationPageState extends State<NavigationPage> {
       body: pages[_index],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
-        selectedItemColor: Colors.orange, 
-        unselectedItemColor: Colors.grey,
         onTap: (i) => setState(() => _index = i),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.attach_money), label: 'Acheter'),
