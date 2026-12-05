@@ -20,15 +20,6 @@ class _ProfilPageState extends State<ProfilPage> {
   final _postalCodeController = TextEditingController();
   final _cityController = TextEditingController();
 
-  final ButtonStyle _btnOutliner = OutlinedButton.styleFrom(
-  foregroundColor: Colors.black,
-  backgroundColor: Colors.transparent,
-  minimumSize: const Size(double.infinity, 52),
-  shape: const StadiumBorder(),
-  side: const BorderSide(color: Colors.black, width: 1.5),
-  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-  );
-
   @override
   void initState() {
     super.initState();
