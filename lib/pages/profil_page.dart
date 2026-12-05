@@ -20,6 +20,15 @@ class _ProfilPageState extends State<ProfilPage> {
   final _postalCodeController = TextEditingController();
   final _cityController = TextEditingController();
 
+  final ButtonStyle _btnOutliner = OutlinedButton.styleFrom(
+  foregroundColor: Colors.black,
+  backgroundColor: Colors.transparent,
+  minimumSize: const Size(double.infinity, 52),
+  shape: const StadiumBorder(),
+  side: const BorderSide(color: Colors.black, width: 1.5),
+  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+  );
+
   @override
   void initState() {
     super.initState();
@@ -62,12 +71,12 @@ class _ProfilPageState extends State<ProfilPage> {
       });
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profil enregistré')),
+        const SnackBar(content: Text('Profil mis a jour')),
       );
     } catch (e) {
-      print('Erreur: $e');
+      debugPrint('Erreur: $e');
     }
-  }
+  } 
 
   void _seDeconnecter() {
     Navigator.pushAndRemoveUntil(
@@ -82,12 +91,6 @@ class _ProfilPageState extends State<ProfilPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mon profil'),
-        actions: [
-          TextButton(
-            onPressed: _valider,
-            child: const Text('Valider'),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -128,12 +131,24 @@ class _ProfilPageState extends State<ProfilPage> {
             ),
             const SizedBox(height: 28),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.black),
+              onPressed: _valider,
+              child: const Text('Valider'),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.black,
+                minimumSize: const Size(double.infinity, 52),
+                shape: const StadiumBorder(),
+                side: const BorderSide(color: Colors.black, width: 1.5),
+                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
               onPressed: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        AjoutVetementPage(userId: widget.userId),
+                    builder: (context) => AjoutVetementPage(userId: widget.userId),
                   ),
                 );
               },
