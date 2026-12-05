@@ -14,6 +14,8 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _loginController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  String? _erreur;
+
   @override
   void dispose() {
     _loginController.dispose();
@@ -26,7 +28,7 @@ class _LoginPageState extends State<LoginPage> {
     final password = _passwordController.text;
 
     if (login.isEmpty || password.isEmpty) {
-      print('Login ou password vide');
+      setState(() => _erreur = 'Remplissez tous les champs');
       return;
     }
 
@@ -37,9 +39,13 @@ class _LoginPageState extends State<LoginPage> {
           .limit(1)
           .get();
 
-      if (resultat.docs.isNotEmpty &&
-          resultat.docs.first.data()['password'] == password) {
-        if (!mounted) return;
+      if (!mounted) return;
+
+      if (resultat.docs.isEmpty ||
+          resultat.docs.first.data()['password'] != password) {
+        setState(() => _erreur = 'Identifiant ou mot de passe incorrect');
+      } else {
+        setState(() => _erreur = null);
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -47,17 +53,20 @@ class _LoginPageState extends State<LoginPage> {
                 NavigationPage(userId: resultat.docs.first.id),
           ),
         );
-      } else {
-        print('mauvais mdp ou compte inexistant');
       }
     } catch (e) {
-      print('Erreur: $e');
+      if (!mounted) return;
+      setState(() => _erreur = 'Erreur de connexion, réessayez');
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('AYMANE APP'),
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+      ),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -93,7 +102,7 @@ class _LoginPageState extends State<LoginPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Text(
-                          'AYMANE APP',
+                          'Se connecter',
                           style: TextStyle(
                             color: couleurPrincipale,
                             fontSize: 24,
@@ -102,6 +111,42 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
                         const SizedBox(height: 28),
+                        if (_erreur != null) ...[
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.red.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Colors.red.withValues(alpha: 0.4),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.error_outline,
+                                  color: Colors.red,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    _erreur!,
+                                    style: const TextStyle(
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
                         TextField(
                           controller: _loginController,
                           decoration: const InputDecoration(
